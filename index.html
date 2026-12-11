@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hajar Nouinou – Maîtresse de conférences en informatique</title>
+<meta name="claude:search" content="Bilingual French/English academic homepage for a computer science researcher. Visitors read about research interests, publications, teaching and supervision, and can switch language. Clean single-page layout with a sticky menu, cards and timelines, similar to a personal faculty website.">
+<meta name="description" content="Hajar Nouinou, Maîtresse de conférences en informatique à l'Université de Lorraine (IUT de Metz, LORIA – équipe OPTIMIST). Ordonnancement semi-online, analyse compétitive, optimisation combinatoire.">
+<style>
+  :root{
+    --ink:#1d2330; --muted:#5b6475; --line:#e3e6ec; --bg:#fbfbf9; --card:#ffffff;
+    --accent:#1f5f8b; --accent-soft:#e8f1f7;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 "Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.25}
+  h2{font-size:1.6rem;margin:0 0 1.2rem;padding-bottom:.4rem;border-bottom:2px solid var(--accent)}
+  h3{font-size:1.1rem;margin:1.6rem 0 .6rem;color:var(--accent)}
+
+  /* Language toggle */
+  body.lang-fr [lang="en"]:not(html){display:none!important}
+  body.lang-en [lang="fr"]:not(html){display:none!important}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,251,249,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:1.2rem;padding:.7rem 1.2rem;flex-wrap:wrap}
+  .brand{font-family:Georgia,serif;font-weight:600;color:var(--ink);margin-right:auto}
+  nav a.link{color:var(--muted);font-size:.95rem}
+  nav a.link:hover{color:var(--accent)}
+  .lang-btn{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:.2rem .7rem;
+    cursor:pointer;font:inherit;font-size:.85rem;color:var(--muted)}
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+  main{max-width:980px;margin:0 auto;padding:0 1.2rem}
+  section{padding:3rem 0 1rem}
+
+  /* Header */
+  .hero{display:grid;grid-template-columns:180px 1fr;gap:2.2rem;align-items:center;padding-top:3.2rem}
+  .photo{width:180px;height:180px;border-radius:50%;object-fit:cover;background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:3.4rem;color:var(--accent)}
+  .hero h1{font-size:2.3rem;margin:0}
+  .role{font-size:1.1rem;color:var(--muted);margin:.3rem 0 .9rem}
+  .affil{margin:0 0 1rem}
+  .links{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:20px;
+    padding:.25rem .85rem;font-size:.9rem}
+  .pill:hover{border-color:var(--accent);text-decoration:none}
+
+  /* Cards & lists */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem}
+  .card h4{margin:0 0 .4rem;font-size:1rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .timeline{list-style:none;padding:0;margin:0}
+  .timeline li{display:grid;grid-template-columns:120px 1fr;gap:1rem;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+  .timeline .when{color:var(--muted);font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:.78rem;background:var(--accent-soft);color:var(--accent);
+    border-radius:4px;padding:.05rem .45rem;margin-left:.3rem;vertical-align:middle}
+
+  /* Publications */
+  .pubs{list-style:none;padding:0;margin:0;counter-reset:pub}
+  .pubs li{padding:.6rem 0 .6rem 2.4rem;position:relative;border-bottom:1px solid var(--line)}
+  .pubs li::before{position:absolute;left:0;top:.6rem;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+  .pubs.j li::before{content:"J" counter(pub);counter-increment:pub}
+  .pubs.c li::before{content:"C" counter(pub);counter-increment:pub}
+  .pubs.n li::before{content:"N" counter(pub);counter-increment:pub}
+  .pubs.b li::before{content:"B" counter(pub);counter-increment:pub}
+  .me{font-weight:600}
+  .venue{font-style:italic}
+  .pub-title{color:var(--ink)}
+
+  footer{max-width:980px;margin:3rem auto 0;padding:1.5rem 1.2rem 2.5rem;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.9rem}
+
+  @media (max-width:640px){
+    .hero{grid-template-columns:1fr;text-align:center}
+    .photo{margin:0 auto}
+    .links{justify-content:center}
+    .timeline li{grid-template-columns:1fr;gap:0}
+    .hero h1{font-size:1.9rem}
+  }
+</style>
+</head>
+<body class="lang-fr">
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">Hajar Nouinou</a>
+    <a class="link" href="#recherche"><span lang="fr">Recherche</span><span lang="en">Research</span></a>
+    <a class="link" href="#publications">Publications</a>
+    <a class="link" href="#enseignement"><span lang="fr">Enseignement</span><span lang="en">Teaching</span></a>
+    <a class="link" href="#encadrement"><span lang="fr">Encadrement</span><span lang="en">Supervision</span></a>
+    <a class="link" href="#parcours"><span lang="fr">Parcours</span><span lang="en">CV</span></a>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Changer de langue / Switch language">EN</button>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ===================== EN-TÊTE ===================== -->
+  <section class="hero">
+    <!-- Pour mettre votre photo : déposez photo.jpg dans le dépôt et remplacez la ligne suivante par
+         <img class="photo" src="photo.jpg" alt="Hajar Nouinou"> -->
+    <div class="photo" aria-hidden="true">HN</div>
+    <div>
+      <h1>Hajar Nouinou</h1>
+      <p class="role">
+        <span lang="fr">Maîtresse de conférences en informatique</span>
+        <span lang="en">Associate Professor in Computer Science</span>
+      </p>
+      <p class="affil">
+        <span lang="fr">Université de Lorraine — IUT de Metz, département Informatique<br>
+        Laboratoire <a href="https://www.loria.fr">LORIA</a> (UMR 7503), équipe OPTIMIST</span>
+        <span lang="en">Université de Lorraine — IUT de Metz, Computer Science Department<br>
+        <a href="https://www.loria.fr">LORIA</a> laboratory (UMR 7503), OPTIMIST team</span>
+      </p>
+      <div class="links">
+        <!-- À COMPLÉTER : remplacez l'adresse ci-dessous par votre e-mail professionnel -->
+        <a class="pill" href="mailto:prenom.nom@univ-lorraine.fr">✉ E-mail</a>
+        <a class="pill" href="https://scholar.google.com/citations?user=Ap1Hkr8AAAAJ&hl=fr">Google Scholar</a>
+        <a class="pill" href="https://orcid.org/0000-0002-8712-4043">ORCID</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRÉSENTATION ===================== -->
+  <section id="apropos" style="padding-top:2rem">
+    <h2><span lang="fr">Présentation</span><span lang="en">About me</span></h2>
+    <p lang="fr">
+      Je suis maîtresse de conférences à l'Université de Lorraine, où j'enseigne au département Informatique
+      de l'IUT de Metz et mène mes recherches au LORIA, au sein de l'équipe OPTIMIST.
+      Mes travaux portent sur l'<strong>ordonnancement semi-online</strong> et l'<strong>analyse compétitive</strong> :
+      comment prendre de bonnes décisions lorsque le futur n'est que partiellement connu, et quelles informations
+      sur ce futur améliorent réellement la qualité des décisions. Je m'intéresse également à l'optimisation
+      combinatoire appliquée à l'intégration de décisions (tarification, production, distribution) et à
+      l'ordonnancement éco-énergétique.
+    </p>
+    <p lang="fr">
+      Avant de rejoindre l'Université de Lorraine, j'ai été enseignante-chercheuse au CESI (laboratoire LINEACT)
+      de 2022 à 2026, et ingénieure de recherche à l'Université de Technologie de Troyes. J'ai soutenu ma thèse
+      de doctorat à l'UTT en 2021.
+    </p>
+    <p lang="en">
+      I am an Associate Professor (Maîtresse de conférences) at Université de Lorraine, teaching in the Computer
+      Science Department of IUT de Metz and doing research at LORIA, in the OPTIMIST team.
+      My work focuses on <strong>semi-online scheduling</strong> and <strong>competitive analysis</strong>:
+      how to make good decisions when the future is only partially known, and which pieces of information
+      about the future actually improve decision quality. I am also interested in combinatorial optimization for
+      integrated decision-making (pricing, production, distribution) and in energy-aware scheduling.
+    </p>
+    <p lang="en">
+      Before joining Université de Lorraine, I was an Associate Professor at CESI (LINEACT laboratory)
+      from 2022 to 2026 and a research engineer at the University of Technology of Troyes (UTT), where
+      I received my PhD in 2021.
+    </p>
+  </section>
+
+  <!-- ===================== RECHERCHE ===================== -->
+  <section id="recherche">
+    <h2><span lang="fr">Thèmes de recherche</span><span lang="en">Research interests</span></h2>
+    <div class="grid">
+      <div class="card">
+        <h4><span lang="fr">Ordonnancement semi-online</span><span lang="en">Semi-online scheduling</span></h4>
+        <p lang="fr">Algorithmes avec garanties au pire cas (ratio de compétitivité), bornes inférieures
+          par constructions adversariales, valeur de l'information partielle sur le futur.</p>
+        <p lang="en">Algorithms with worst-case guarantees (competitive ratio), lower bounds through
+          adversarial constructions, value of partial information about the future.</p>
+      </div>
+      <div class="card">
+        <h4><span lang="fr">Intégration de décisions</span><span lang="en">Integrated decision-making</span></h4>
+        <p lang="fr">Problèmes couplant tarification, ordonnancement de la production et livraison :
+          chaînes logistiques, fabrication à la demande, remanufacturing.</p>
+        <p lang="en">Problems jointly addressing pricing, production scheduling and delivery:
+          supply chains, make-to-order manufacturing, remanufacturing.</p>
+      </div>
+      <div class="card">
+        <h4><span lang="fr">Ordonnancement éco-énergétique</span><span lang="en">Energy-aware scheduling</span></h4>
+        <p lang="fr">Prise en compte des énergies renouvelables, de la tarification de l'électricité
+          et du stockage dans les décisions d'ordonnancement.</p>
+        <p lang="en">Accounting for renewable energy, electricity pricing and storage in
+          scheduling decisions.</p>
+      </div>
+      <div class="card">
+        <h4><span lang="fr">Méthodes</span><span lang="en">Methods</span></h4>
+        <p lang="fr">Analyse compétitive, complexité, programmation mathématique (MILP, CP),
+          heuristiques et métaheuristiques.</p>
+        <p lang="en">Competitive analysis, complexity, mathematical programming (MILP, CP),
+          heuristics and metaheuristics.</p>
+      </div>
+    </div>
+
+    <h3><span lang="fr">Projets financés</span><span lang="en">Funded projects</span></h3>
+    <ul class="timeline">
+      <li><span class="when">2023 – 2026</span>
+        <span><strong>ADEME</strong> —
+          <span lang="fr">Ordonnancement dynamique de la production, énergétiquement flexible et intégrant des sources d'énergies renouvelables (thèse co-encadrée).</span>
+          <span lang="en">Dynamic, energy-flexible production scheduling integrating renewable energy sources (co-supervised PhD).</span></span></li>
+      <li><span class="when">2023 – 2026</span>
+        <span><strong>Région Grand Est</strong> — Green-JIT2 :
+          <span lang="fr">méthode d'organisation juste-à-temps pour un ordonnancement intégré durable de la production et de la livraison (thèse co-encadrée).</span>
+          <span lang="en">just-in-time organization method for sustainable integrated production and delivery scheduling (co-supervised PhD).</span></span></li>
+    </ul>
+  </section>
+
+  <!-- ===================== PUBLICATIONS ===================== -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <p style="color:var(--muted);margin-top:-.4rem">
+      <span lang="fr">Liste à jour sur</span><span lang="en">Up-to-date list on</span>
+      <a href="https://scholar.google.com/citations?user=Ap1Hkr8AAAAJ&hl=fr">Google Scholar</a>.
+    </p>
+
+    <h3><span lang="fr">Revues internationales</span><span lang="en">International journals</span></h3>
+    <ol class="pubs j">
+      <li>J. Mhanna, <span class="me">H. Nouinou</span>, S. Caillard, D. Baudry.
+        <span class="pub-title">Energy-Aware Scheduling in a Flexible Flow Shop Using a Hybrid Constraint Programming Approach.</span>
+        <span class="venue">International Transactions in Operational Research</span>, 2026.</li>
+      <li><span class="me">H. Nouinou</span>, T. Arbaoui, A. Yalaoui.
+        <span class="pub-title">Minimizing the total completion time for a class of semi-online single machine scheduling problems.</span>
+        <span class="venue">Theoretical Computer Science</span>, 115422, 2025.</li>
+      <li><span class="me">H. Nouinou</span>, T. Arbaoui, A. Yalaoui.
+        <span class="pub-title">Minimising total weighted completion time for semi-online single machine scheduling with known arrivals and bounded processing times.</span>
+        <span class="venue">International Journal of Production Research</span>, 62(6), 2272–2285, 2024.</li>
+      <li><span class="me">H. Nouinou</span>, E. Asadollahi-Yazdi, I. Baret, N. Q. Nguyen, M. Terzi, Y. Ouazene, F. Yalaoui, R. Kelly.
+        <span class="pub-title">Decision-making in the context of Industry 4.0: Evidence from the textile and clothing industry.</span>
+        <span class="venue">Journal of Cleaner Production</span>, 391, 136184, 2023.</li>
+      <li><span class="me">H. Nouinou</span>, D. Roy, S. Hennequin.
+        <span class="pub-title">Flows optimisation of industrial symbiosis based on bi-objective mathematical modelling.</span>
+        <span class="venue">International Journal of Integrated Supply Management</span>, 14(1), 77–100, 2021.</li>
+    </ol>
+
+    <h3><span lang="fr">Conférences internationales</span><span lang="en">International conferences</span></h3>
+    <ol class="pubs c">
+      <li>R. Ben Chabane, S. Caillard, <span class="me">H. Nouinou</span>, M. Zghal.
+        <span class="pub-title">Green-JIT2 — Just-in-Time Organization Method for Sustainable and Integrated Production and Delivery Scheduling.</span>
+        <span class="venue">11th IFAC Conference on Manufacturing Modelling, Management and Control (MIM)</span>, 2025.</li>
+      <li>L. Belhocine, <span class="me">H. Nouinou</span>, D. Elkhouni.
+        <span class="pub-title">Pricing-Driven Optimization of Lot-Sizing and Scheduling in Hybrid Manufacturing–Remanufacturing Systems.</span>
+        <span class="venue">CoDIT</span>, 2025.</li>
+      <li>J. Mhanna, <span class="me">H. Nouinou</span>.
+        <span class="pub-title">Integration of Pricing and Production Scheduling Decisions: A Mathematical Model.</span>
+        <span class="venue">ICORES</span>, 221–228, 2024.</li>
+      <li>J. Mhanna, <span class="me">H. Nouinou</span>, S. Caillard, D. Baudry.
+        <span class="pub-title">Energy-efficient flexible flow shop scheduling under time-of-use rates with renewable energy sources.</span>
+        <span class="venue">18th IFAC Symposium INCOM</span>, IFAC-PapersOnLine 58(19), 319–324, 2024.</li>
+      <li>S. Caillard, <span class="me">H. Nouinou</span>, M. Zghal.
+        <span class="pub-title">Modelling the Integrated Production Scheduling and Vehicle Routing Problem.</span>
+        <span class="venue">ICRSA</span>, 117–123, 2023.</li>
+      <li>E. Asadollahi-Yazdi, I. Baret, <span class="me">H. Nouinou</span>, et al.
+        <span class="pub-title">Toward Textile 4.0: A comprehensive analysis of industrial perspectives.</span>
+        <span class="venue">CIGI Qualita MOSIM</span>, 2023.</li>
+      <li><span class="me">H. Nouinou</span>, T. Arbaoui, A. Yalaoui.
+        <span class="pub-title">Minimizing Total Weighted Completion Times for Semi-online Single Machine Scheduling.</span>
+        <span class="venue">10th IFAC MIM</span>, IFAC-PapersOnLine 55(10), 2191–2196, 2022.</li>
+      <li><span class="me">H. Nouinou</span>, T. Arbaoui, A. Yalaoui.
+        <span class="pub-title">Semi-online scheduling for minimizing the total completion time with known release dates.</span>
+        <span class="venue">17th IFAC INCOM</span>, IFAC-PapersOnLine 54(1), 653–658, 2021.</li>
+      <li><span class="me">H. Nouinou</span>, T. Arbaoui, A. Yalaoui.
+        <span class="pub-title">New heuristic for single machine semi-online total completion time minimization.</span>
+        <span class="venue">IFAC World Congress</span>, IFAC-PapersOnLine 53(2), 10676–10681, 2020.</li>
+      <li><span class="me">H. Nouinou</span>, D. Roy, S. Hennequin.
+        <span class="pub-title">Mathematical modelling for flows optimization within an industrial symbiosis.</span>
+        <span class="venue">9th IFAC MIM</span>, IFAC-PapersOnLine 52(13), 1319–1324, 2019.</li>
+    </ol>
+
+    <h3><span lang="fr">Conférences nationales</span><span lang="en">National conferences</span></h3>
+    <ol class="pubs n">
+      <li>J. Mhanna, <span class="me">H. Nouinou</span>, S. Caillard, D. Baudry.
+        <span class="pub-title">A NSGA-II Approach for Energy-Efficient Flexible Flow Shop Scheduling with Renewable Energy and Storage Integration.</span>
+        <span class="venue">ROADEF</span>, 2026.</li>
+      <li><span class="me">H. Nouinou</span>, M. Bezoui, S. Y. Sibdari.
+        <span class="pub-title">Coupling Pricing Decisions with Aircraft and Gate Scheduling in Airport Operations.</span>
+        <span class="venue">ROADEF</span>, 2026.</li>
+      <li>M. Bezoui, <span class="me">H. Nouinou</span>, A. Bounceur.
+        <span class="pub-title">Meta-learning with similarity-weighted transfer for manufacturing optimization.</span>
+        <span class="venue">ROADEF</span>, 2026.</li>
+    </ol>
+
+    <h3><span lang="fr">Chapitre d'ouvrage</span><span lang="en">Book chapter</span></h3>
+    <ol class="pubs b">
+      <li>S. Hennequin, V. T. Ho, H. A. Le Thi, <span class="me">H. Nouinou</span>, D. Roy.
+        <span class="pub-title">Industrial symbioses: Bi-objective model and solution method.</span>
+        In <span class="venue">Optimization of Complex Systems: Theory, Models, Algorithms and Applications</span>, Springer, 1054–1066, 2020.</li>
+    </ol>
+  </section>
+
+  <!-- ===================== ENSEIGNEMENT ===================== -->
+  <section id="enseignement">
+    <h2><span lang="fr">Enseignement</span><span lang="en">Teaching</span></h2>
+
+    <h3><span lang="fr">IUT de Metz — BUT Informatique (depuis 2026)</span><span lang="en">IUT de Metz — BUT in Computer Science (since 2026)</span></h3>
+    <div class="grid">
+      <div class="card"><h4><span lang="fr">Introduction aux bases de données</span><span lang="en">Introduction to databases</span></h4>
+        <p lang="fr">Modèle relationnel, conception et SQL.</p><p lang="en">Relational model, design and SQL.</p></div>
+      <div class="card"><h4><span lang="fr">Introduction aux systèmes</span><span lang="en">Introduction to operating systems</span></h4>
+        <p lang="fr">Fondamentaux des systèmes d'exploitation.</p><p lang="en">Operating system fundamentals.</p></div>
+      <div class="card"><h4><span lang="fr">Programmation orientée objet</span><span lang="en">Object-oriented programming</span></h4>
+        <p lang="fr">Classes, héritage, polymorphisme, conception objet.</p><p lang="en">Classes, inheritance, polymorphism, object-oriented design.</p></div>
+    </div>
+
+    <h3><span lang="fr">CESI École d'ingénieurs (2022 – 2026)</span><span lang="en">CESI School of Engineering (2022 – 2026)</span></h3>
+    <ul class="timeline">
+      <li><span class="when"><span lang="fr">Cycle ing.</span><span lang="en">Eng. cycle</span></span>
+        <span><span lang="fr">Algorithmique &amp; optimisation combinatoire — complexité, structures de données, projet de tournées de véhicules (VRP)</span>
+        <span lang="en">Algorithms &amp; combinatorial optimization — complexity, data structures, vehicle routing (VRP) project</span></span></li>
+      <li><span class="when"><span lang="fr">Cycle ing.</span><span lang="en">Eng. cycle</span></span>
+        <span><span lang="fr">Programmation système — C#/.NET, design patterns, UML, multithreading, sockets, Git, Docker</span>
+        <span lang="en">Systems programming — C#/.NET, design patterns, UML, multithreading, sockets, Git, Docker</span></span></li>
+      <li><span class="when"><span lang="fr">Cycle ing.</span><span lang="en">Eng. cycle</span></span>
+        <span><span lang="fr">Recherche opérationnelle — modélisation, programmation linéaire, heuristiques</span>
+        <span lang="en">Operations research — modelling, linear programming, heuristics</span></span></li>
+      <li><span class="when"><span lang="fr">Prépa</span><span lang="en">Prep. cycle</span></span>
+        <span><span lang="fr">Théorie des graphes — notebooks Jupyter et Python (networkx)</span>
+        <span lang="en">Graph theory — Jupyter notebooks and Python (networkx)</span></span></li>
+      <li><span class="when"><span lang="fr">Cycle ing.</span><span lang="en">Eng. cycle</span></span>
+        <span><span lang="fr">Modélisation mathématique &amp; simulation (FlexSim)</span>
+        <span lang="en">Mathematical modelling &amp; simulation (FlexSim)</span></span></li>
+    </ul>
+
+    <h3><span lang="fr">Université de Technologie de Troyes (2019 – 2022)</span><span lang="en">University of Technology of Troyes (2019 – 2022)</span></h3>
+    <p lang="fr">Simulation de systèmes industriels, théorie de la décision et des jeux, optimisation temps réel pour l'industrie 4.0, pricing et optimisation des revenus.</p>
+    <p lang="en">Industrial systems simulation, decision and game theory, real-time optimization for Industry 4.0, pricing and revenue optimization.</p>
+
+    <h3><span lang="fr">Approche pédagogique</span><span lang="en">Teaching approach</span></h3>
+    <p lang="fr">Pédagogie active et apprentissage par projet : les notions sont introduites au fil de projets concrets
+      réalisés en équipe, avec des supports interactifs (notebooks Jupyter) qui alternent théorie et mise en pratique immédiate.</p>
+    <p lang="en">Active and project-based learning: concepts are introduced through concrete team projects,
+      using interactive material (Jupyter notebooks) that alternates theory with immediate practice.</p>
+  </section>
+
+  <!-- ===================== ENCADREMENT ===================== -->
+  <section id="encadrement">
+    <h2><span lang="fr">Encadrement</span><span lang="en">Supervision</span></h2>
+    <h3><span lang="fr">Doctorants</span><span lang="en">PhD students</span></h3>
+    <ul class="timeline">
+      <li><span class="when">2023 – 2026</span><span><strong>J. Mhanna</strong> —
+        <span lang="fr">Ordonnancement de production dynamique et flexible en énergie intégrant des sources d'énergie renouvelables</span>
+        <span lang="en">Dynamic, energy-flexible production scheduling integrating renewable energy sources</span>
+        <span class="tag">ADEME</span></span></li>
+      <li><span class="when">2023 – 2026</span><span><strong>R. Ben Chabane</strong> —
+        <span lang="fr">Green-JIT2 : organisation durable pour l'ordonnancement intégré production–livraison</span>
+        <span lang="en">Green-JIT2: sustainable organization for integrated production–delivery scheduling</span>
+        <span class="tag">Région Grand Est</span></span></li>
+    </ul>
+    <h3><span lang="fr">Master et stages de recherche</span><span lang="en">Master's theses and research internships</span></h3>
+    <ul class="timeline">
+      <li><span class="when">2024</span><span>D. El Khouni —
+        <span lang="fr">Stratégie de tarification pour le lot-sizing et l'ordonnancement en remanufacturing</span>
+        <span lang="en">Pricing strategy for lot-sizing and scheduling in remanufacturing</span></span></li>
+      <li><span class="when">2024</span><span>U. Mashanoad, S. Kittipol —
+        <span lang="fr">Lot-sizing et ordonnancement en manufacturing / remanufacturing</span>
+        <span lang="en">Lot-sizing and scheduling in manufacturing / remanufacturing</span></span></li>
+      <li><span class="when">2024</span><span>L. Marconnet —
+        <span lang="fr">Ordonnancement énergétiquement flexible intégrant des énergies renouvelables</span>
+        <span lang="en">Energy-flexible scheduling with renewable energy</span></span></li>
+      <li><span class="when">2023</span><span>J. Mhanna —
+        <span lang="fr">Intégration des décisions d'ordonnancement et de tarification en fabrication à la demande</span>
+        <span lang="en">Integrating scheduling and pricing decisions in make-to-order manufacturing</span></span></li>
+      <li><span class="when">2023</span><span>N. Aphisit, C. Supawit ; O. Cekic —
+        <span lang="fr">Ordonnancement de la recharge des véhicules électriques (dont apprentissage par renforcement)</span>
+        <span lang="en">Electric vehicle charging scheduling (including reinforcement learning)</span></span></li>
+      <li><span class="when">2023</span><span>L. Pignatone —
+        <span lang="fr">Ordonnancement intégré production–transport : qui décide en premier ?</span>
+        <span lang="en">Integrated production–transport scheduling: who decides first?</span></span></li>
+    </ul>
+  </section>
+
+  <!-- ===================== PARCOURS ===================== -->
+  <section id="parcours">
+    <h2><span lang="fr">Parcours</span><span lang="en">Curriculum vitae</span></h2>
+    <ul class="timeline">
+      <li><span class="when"><span lang="fr">Depuis 2026</span><span lang="en">Since 2026</span></span>
+        <span><span lang="fr"><strong>Maîtresse de conférences</strong>, Université de Lorraine — IUT de Metz &amp; LORIA (équipe OPTIMIST)</span>
+        <span lang="en"><strong>Associate Professor</strong>, Université de Lorraine — IUT de Metz &amp; LORIA (OPTIMIST team)</span></span></li>
+      <li><span class="when">2022 – 2026</span>
+        <span><span lang="fr"><strong>Enseignante-chercheuse</strong>, CESI École d'ingénieurs, laboratoire LINEACT, Nancy</span>
+        <span lang="en"><strong>Associate Professor</strong>, CESI School of Engineering, LINEACT laboratory, Nancy</span></span></li>
+      <li><span class="when">2021 – 2022</span>
+        <span><span lang="fr"><strong>Ingénieure de recherche</strong>, Chaire Connected Innovation, Université de Technologie de Troyes</span>
+        <span lang="en"><strong>Research engineer</strong>, Connected Innovation Chair, University of Technology of Troyes</span></span></li>
+      <li><span class="when">2018 – 2021</span>
+        <span><span lang="fr"><strong>Doctorat</strong> en optimisation et sûreté des systèmes, UTT (LIST3N) — <em>Ordonnancement semi-online sur machine unitaire pour l'industrie du futur</em>, sous la direction de T. Arbaoui et A. Yalaoui</span>
+        <span lang="en"><strong>PhD</strong> in systems optimization and dependability, UTT (LIST3N) — <em>Semi-online single machine scheduling for the industry of the future</em>, advised by T. Arbaoui and A. Yalaoui</span></span></li>
+      <li><span class="when">2018</span>
+        <span><span lang="fr"><strong>Master</strong> Génie des systèmes industriels, Université de Lorraine, Metz</span>
+        <span lang="en"><strong>MSc</strong> in Industrial Systems Engineering, Université de Lorraine, Metz</span></span></li>
+      <li><span class="when">2017</span>
+        <span><span lang="fr"><strong>Diplôme d'ingénieur</strong> en génie industriel et logistique, ENSA Tanger</span>
+        <span lang="en"><strong>Engineering degree</strong> in industrial and logistics engineering, ENSA Tangier</span></span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <span lang="fr">© 2026 Hajar Nouinou · Université de Lorraine · LORIA</span>
+  <span lang="en">© 2026 Hajar Nouinou · Université de Lorraine · LORIA</span>
+</footer>
+
+<script>
+  (function(){
+    var btn = document.getElementById('langBtn');
+    function setLang(l){
+      document.body.className = 'lang-' + l;
+      document.documentElement.lang = l;
+      btn.textContent = l === 'fr' ? 'EN' : 'FR';
+      try { localStorage.setItem('lang', l); } catch(e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch(e) {}
+    if (saved === 'fr' || saved === 'en') setLang(saved);
+    btn.addEventListener('click', function(){
+      setLang(document.body.classList.contains('lang-fr') ? 'en' : 'fr');
+    });
+  })();
+</script>
+</body>
+</html>
