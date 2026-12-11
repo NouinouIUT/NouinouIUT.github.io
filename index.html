@@ -36,7 +36,11 @@
     cursor:pointer;font:inherit;font-size:.85rem;color:var(--muted)}
   .lang-btn:hover{border-color:var(--accent);color:var(--accent)}
 
-  main{max-width:980px;margin:0 auto;padding:0 1.2rem}
+  main{max-width:980px;margin:0 auto;padding:0 1.2rem;min-height:70vh}
+  .page{display:none}
+  .page.active{display:block}
+  nav a.link.active{color:var(--accent);font-weight:600;border-bottom:2px solid var(--accent);padding-bottom:2px}
+  img.photo{display:block;border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
   section{padding:3rem 0 1rem}
 
   /* Header */
@@ -70,6 +74,8 @@
   .pubs.c li::before{content:"C" counter(pub);counter-increment:pub}
   .pubs.n li::before{content:"N" counter(pub);counter-increment:pub}
   .pubs.b li::before{content:"B" counter(pub);counter-increment:pub}
+  .pubs.p li::before{content:"P" counter(pub);counter-increment:pub}
+  .pubs.t li::before{content:"T";}
   .me{font-weight:600}
   .venue{font-style:italic}
   .pub-title{color:var(--ink)}
@@ -90,7 +96,8 @@
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="#top">Hajar Nouinou</a>
+    <a class="brand" href="#accueil">Hajar Nouinou</a>
+    <a class="link" href="#accueil"><span lang="fr">Accueil</span><span lang="en">Home</span></a>
     <a class="link" href="#recherche"><span lang="fr">Recherche</span><span lang="en">Research</span></a>
     <a class="link" href="#publications">Publications</a>
     <a class="link" href="#enseignement"><span lang="fr">Enseignement</span><span lang="en">Teaching</span></a>
@@ -102,11 +109,10 @@
 
 <main id="top">
 
-  <!-- ===================== EN-TÊTE ===================== -->
+  <!-- ===================== ACCUEIL ===================== -->
+  <div class="page" id="accueil">
   <section class="hero">
-    <!-- Pour mettre votre photo : déposez photo.jpg dans le dépôt et remplacez la ligne suivante par
-         <img class="photo" src="photo.jpg" alt="Hajar Nouinou"> -->
-    <div class="photo" aria-hidden="true">HN</div>
+    <img class="photo" src="photo.jpg" alt="Hajar Nouinou">
     <div>
       <h1>Hajar Nouinou</h1>
       <p class="role">
@@ -115,15 +121,16 @@
       </p>
       <p class="affil">
         <span lang="fr">Université de Lorraine — IUT de Metz, département Informatique<br>
-        Laboratoire <a href="https://www.loria.fr">LORIA</a> (UMR 7503), équipe OPTIMIST</span>
+        Laboratoire <a href="https://www.loria.fr">LORIA</a> (UMR 7503), équipe <a href="https://optimist.loria.fr/members/">OPTIMIST</a></span>
         <span lang="en">Université de Lorraine — IUT de Metz, Computer Science Department<br>
-        <a href="https://www.loria.fr">LORIA</a> laboratory (UMR 7503), OPTIMIST team</span>
+        <a href="https://www.loria.fr">LORIA</a> laboratory (UMR 7503), <a href="https://optimist.loria.fr/members/">OPTIMIST</a> team</span>
       </p>
       <div class="links">
         <!-- À COMPLÉTER : remplacez l'adresse ci-dessous par votre e-mail professionnel -->
-        <a class="pill" href="mailto:hajar.nouinou@univ-lorraine.fr">✉ E-mail</a>
+        <a class="pill" href="mailto:prenom.nom@univ-lorraine.fr">✉ E-mail</a>
         <a class="pill" href="https://scholar.google.com/citations?user=Ap1Hkr8AAAAJ&hl=fr">Google Scholar</a>
         <a class="pill" href="https://orcid.org/0000-0002-8712-4043">ORCID</a>
+        <a class="pill" href="https://www.linkedin.com/in/hajar-nouinou/">LinkedIn</a>
       </div>
     </div>
   </section>
@@ -140,6 +147,11 @@
       combinatoire appliquée à l'intégration de décisions (tarification, production, distribution) et à
       l'ordonnancement éco-énergétique.
     </p>
+    <p lang="fr">
+      Avant de rejoindre l'Université de Lorraine, j'ai été enseignante-chercheuse au CESI (laboratoire LINEACT)
+      de 2022 à 2026, et ingénieure de recherche à l'Université de Technologie de Troyes. J'ai soutenu ma thèse
+      de doctorat à l'UTT en 2021.
+    </p>
     <p lang="en">
       I am an Associate Professor (Maîtresse de conférences) at Université de Lorraine, teaching in the Computer
       Science Department of IUT de Metz and doing research at LORIA, in the OPTIMIST team.
@@ -148,10 +160,16 @@
       about the future actually improve decision quality. I am also interested in combinatorial optimization for
       integrated decision-making (pricing, production, distribution) and in energy-aware scheduling.
     </p>
+    <p lang="en">
+      Before joining Université de Lorraine, I was an Associate Professor at CESI (LINEACT laboratory)
+      from 2022 to 2026 and a research engineer at the University of Technology of Troyes (UTT), where
+      I received my PhD in 2021.
+    </p>
   </section>
+  </div>
 
   <!-- ===================== RECHERCHE ===================== -->
-  <section id="recherche">
+  <section class="page" id="recherche">
     <h2><span lang="fr">Thèmes de recherche</span><span lang="en">Research interests</span></h2>
     <div class="grid">
       <div class="card">
@@ -198,7 +216,7 @@
   </section>
 
   <!-- ===================== PUBLICATIONS ===================== -->
-  <section id="publications">
+  <section class="page" id="publications">
     <h2>Publications</h2>
     <p style="color:var(--muted);margin-top:-.4rem">
       <span lang="fr">Liste à jour sur</span><span lang="en">Up-to-date list on</span>
@@ -208,11 +226,14 @@
     <h3><span lang="fr">Revues internationales</span><span lang="en">International journals</span></h3>
     <ol class="pubs j">
       <li>J. Mhanna, <span class="me">H. Nouinou</span>, S. Caillard, D. Baudry.
+        <span class="pub-title">Multi-objective energy-efficient flexible flow shop scheduling problem: integrating renewable energy and demand response programs.</span>
+        <span class="venue">International Journal of Production Research</span>, 1–33, 2026.</li>
+      <li>J. Mhanna, <span class="me">H. Nouinou</span>, S. Caillard, D. Baudry.
         <span class="pub-title">Energy-Aware Scheduling in a Flexible Flow Shop Using a Hybrid Constraint Programming Approach.</span>
         <span class="venue">International Transactions in Operational Research</span>, 2026.</li>
       <li><span class="me">H. Nouinou</span>, T. Arbaoui, A. Yalaoui.
         <span class="pub-title">Minimizing the total completion time for a class of semi-online single machine scheduling problems.</span>
-        <span class="venue">Theoretical Computer Science</span>, 115422, 2025.</li>
+        <span class="venue">Theoretical Computer Science</span>, 1051, 115422, 2025.</li>
       <li><span class="me">H. Nouinou</span>, T. Arbaoui, A. Yalaoui.
         <span class="pub-title">Minimising total weighted completion time for semi-online single machine scheduling with known arrivals and bounded processing times.</span>
         <span class="venue">International Journal of Production Research</span>, 62(6), 2272–2285, 2024.</li>
@@ -226,12 +247,21 @@
 
     <h3><span lang="fr">Conférences internationales</span><span lang="en">International conferences</span></h3>
     <ol class="pubs c">
+      <li>I. Zaidi, L. Belhocine, B. Buchi, <span class="me">H. Nouinou</span>.
+        <span class="pub-title">Bi-objective Optimization of Electric Vehicle Charging Scheduling with Heterogeneous Chargers Under Time-Varying Electricity Prices.</span>
+        <span class="venue">International Conference on Computational Science and Its Applications (ICCSA)</span>, 568–586, 2026.</li>
+      <li>J. Mhanna, <span class="me">H. Nouinou</span>, S. Caillard, D. Baudry.
+        <span class="pub-title">Energy-Aware Flexible Flow Shop Scheduling with Solar PV, Battery Storage, and Demand Response: A Genetic Algorithm Approach.</span>
+        <span class="venue">12th International Conference on Control, Decision and Information Technologies (CoDIT)</span>, 2026.</li>
+      <li>R. Ben Chabane, S. Caillard, <span class="me">H. Nouinou</span>, M. Zghal.
+        <span class="pub-title">Dynamic Integrated Production and Delivery Scheduling with Electric Vehicles: A Hybrid Ant Colony System Approach.</span>
+        <span class="venue">12th International Conference on Control, Decision and Information Technologies (CoDIT)</span>, 2026.</li>
       <li>R. Ben Chabane, S. Caillard, <span class="me">H. Nouinou</span>, M. Zghal.
         <span class="pub-title">Green-JIT2 — Just-in-Time Organization Method for Sustainable and Integrated Production and Delivery Scheduling.</span>
-        <span class="venue">11th IFAC Conference on Manufacturing Modelling, Management and Control (MIM)</span>, 2025.</li>
+        <span class="venue">11th IFAC Conference on Manufacturing Modelling, Management and Control (MIM)</span>, IFAC-PapersOnLine 59(10), 2772–2777, 2025.</li>
       <li>L. Belhocine, <span class="me">H. Nouinou</span>, D. Elkhouni.
         <span class="pub-title">Pricing-Driven Optimization of Lot-Sizing and Scheduling in Hybrid Manufacturing–Remanufacturing Systems.</span>
-        <span class="venue">CoDIT</span>, 2025.</li>
+        <span class="venue">11th International Conference on Control, Decision and Information Technologies (CoDIT)</span>, 2025.</li>
       <li>J. Mhanna, <span class="me">H. Nouinou</span>.
         <span class="pub-title">Integration of Pricing and Production Scheduling Decisions: A Mathematical Model.</span>
         <span class="venue">ICORES</span>, 221–228, 2024.</li>
@@ -269,6 +299,9 @@
       <li>M. Bezoui, <span class="me">H. Nouinou</span>, A. Bounceur.
         <span class="pub-title">Meta-learning with similarity-weighted transfer for manufacturing optimization.</span>
         <span class="venue">ROADEF</span>, 2026.</li>
+      <li>J. Mhanna, <span class="me">H. Nouinou</span>, S. Caillard, D. Baudry.
+        <span class="pub-title">Energy-efficient flexible flow shop scheduling with renewable energy sources and energy storage systems.</span>
+        <span class="venue">ROADEF</span>, 2024.</li>
     </ol>
 
     <h3><span lang="fr">Chapitre d'ouvrage</span><span lang="en">Book chapter</span></h3>
@@ -277,10 +310,25 @@
         <span class="pub-title">Industrial symbioses: Bi-objective model and solution method.</span>
         In <span class="venue">Optimization of Complex Systems: Theory, Models, Algorithms and Applications</span>, Springer, 1054–1066, 2020.</li>
     </ol>
+
+    <h3><span lang="fr">Prépublication</span><span lang="en">Preprint</span></h3>
+    <ol class="pubs p">
+      <li>M. Bezoui, <span class="me">H. Nouinou</span>, A. Bounceur.
+        <span class="pub-title">Meta-Bayesian Active Explorer: Hierarchical Bayesian meta-learning for sample-efficient manufacturing optimization with similarity-weighted transfer.</span>
+        <span class="venue">SSRN</span>, 5928354.</li>
+    </ol>
+
+    <h3><span lang="fr">Thèse</span><span lang="en">PhD thesis</span></h3>
+    <ol class="pubs t">
+      <li><span class="me">H. Nouinou</span>.
+        <span class="pub-title">Ordonnancement semi-online sur machine unitaire pour l'industrie du futur.</span>
+        <span lang="fr">Thèse de doctorat,</span><span lang="en">PhD thesis,</span>
+        <span class="venue">Université de Technologie de Troyes</span>, 2021.</li>
+    </ol>
   </section>
 
   <!-- ===================== ENSEIGNEMENT ===================== -->
-  <section id="enseignement">
+  <section class="page" id="enseignement">
     <h2><span lang="fr">Enseignement</span><span lang="en">Teaching</span></h2>
 
     <h3><span lang="fr">IUT de Metz — BUT Informatique (depuis 2026)</span><span lang="en">IUT de Metz — BUT in Computer Science (since 2026)</span></h3>
@@ -324,7 +372,7 @@
   </section>
 
   <!-- ===================== ENCADREMENT ===================== -->
-  <section id="encadrement">
+  <section class="page" id="encadrement">
     <h2><span lang="fr">Encadrement</span><span lang="en">Supervision</span></h2>
     <h3><span lang="fr">Doctorants</span><span lang="en">PhD students</span></h3>
     <ul class="timeline">
@@ -361,7 +409,7 @@
   </section>
 
   <!-- ===================== PARCOURS ===================== -->
-  <section id="parcours">
+  <section class="page" id="parcours">
     <h2><span lang="fr">Parcours</span><span lang="en">Curriculum vitae</span></h2>
     <ul class="timeline">
       <li><span class="when"><span lang="fr">Depuis 2026</span><span lang="en">Since 2026</span></span>
@@ -393,6 +441,20 @@
 </footer>
 
 <script>
+  (function(){
+    var pages = ['accueil','recherche','publications','enseignement','encadrement','parcours'];
+    function route(){
+      var id = (location.hash || '#accueil').slice(1);
+      if (pages.indexOf(id) < 0) id = 'accueil';
+      pages.forEach(function(p){ document.getElementById(p).classList.toggle('active', p === id); });
+      document.querySelectorAll('nav a.link').forEach(function(a){
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', route);
+    route();
+  })();
   (function(){
     var btn = document.getElementById('langBtn');
     function setLang(l){
